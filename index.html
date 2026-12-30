@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>Энергетический сомелье Ivan | Облачная коллекция</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="energy-common.css">
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <style>
@@ -211,7 +212,7 @@
 <body>
 <div class="app-container">
     <div class="header">
-        <div class="logo"><img id="logoImage" src="logo-light.png" alt="Энергетический сомелье Ivan"></div>
+        <div class="logo"><img id="logoImage" src="logo-light.png" alt="Энергетический сомелье Ivan" onerror="this.style.display='none'"></div>
         <div class="header-buttons">
             <div class="user-status" id="userStatus">Гость</div>
             <button class="btn-profile" id="profileBtn" style="display:none;">Профиль</button>
@@ -242,14 +243,7 @@
         <div id="statsPanel" class="stats-panel"></div>
     </div>
 
-    <!-- НОВЫЙ БЛОК С КНОПКАМИ -->
-    <div class="suggest-bar">
-        <span>Не нашли интересный вас энергетик? Предложите!</span>
-        <div class="suggest-bar-actions">
-            <button class="btn-suggest" id="suggestBtn" style="display: none;">Предложить</button>
-            <button class="btn-pending" id="pendingBtn">На оценку</button>
-        </div>
-    </div>
+    <div class="suggest-bar"><span><strong>Предложить свой энергетик</strong><br><small>Добавление в коллекцию — после проверки администратором.</small></span><div class="suggest-bar-actions"><button class="btn-suggest" id="suggestBtn" type="button">Добавить свой</button><button class="btn-pending" id="pendingBtn" type="button">Просмотреть предложения</button></div></div>
 
     <div id="cardsContainer" class="cards-grid"></div>
 </div>
@@ -343,19 +337,13 @@
 </div>
 </div></div>
 
-<div id="suggestModal" class="modal-overlay">
-    <div class="modal-content" style="max-width: 500px;">
-        <button class="modal-close" id="closeSuggestModal">&times;</button>
-        <h2>Предложить энергетик</h2>
-        <form id="suggestForm">
-            <div class="form-group"><label>Название *</label><input type="text" id="suggestName" required></div>
-            <div class="form-group"><label>Фото (файл)</label><input type="file" id="suggestImageFile" accept="image/*"><div id="suggestImagePreview" class="file-preview"></div></div>
-            <div class="form-group"><label>Где купить</label><input type="text" id="suggestShop" placeholder="Магазин, сайт"></div>
-            <div class="form-group"><label>Цена (руб.)</label><input type="number" id="suggestPrice" step="1"></div>
-            <button type="submit" class="submit-btn">Отправить предложение</button>
-        </form>
-    </div>
-</div>
+<div id="suggestModal" class="modal-overlay"><div class="modal-content" style="max-width:560px;"><button class="modal-close" id="closeSuggestModal">&times;</button><h2>Предложить свой энергетик</h2><form id="suggestForm">
+<div class="form-group"><label>Название *</label><input id="suggestName" required></div><div class="form-group"><label>Бренд</label><input id="suggestBrand"></div>
+<div class="form-group"><label>Фото</label><input type="file" id="suggestImageFile" accept="image/*"><small class="nutrition-hint">Желательно фото без фона.</small><div id="suggestImagePreview"></div></div>
+<div class="form-group"><label>Объём банки (мл)</label><input type="number" id="suggestVolume" min="1" step="1" placeholder="Например, 500"></div>
+<div class="form-group"><label>Кофеин (мг на 100 мл)</label><input type="number" id="suggestCaffeine" min="0" step="0.1"></div><div class="form-group"><label>Таурин (мг на 100 мл)</label><input type="number" id="suggestTaurine" min="0" step="0.1"></div>
+<div class="form-group"><label>Вкус</label><input id="suggestTaste"></div><div class="form-group"><label>Мой отзыв</label><textarea id="suggestReview" rows="3" placeholder="Поделись впечатлениями"></textarea></div>
+<button type="submit" class="submit-btn">Отправить на модерацию</button></form></div></div>
 
 <div id="pendingModal" class="modal-overlay">
     <div class="modal-content" style="max-width: 600px;">
@@ -391,8 +379,8 @@
 <div class="form-group"><label>Фото</label><input type="file" id="drinkImageFile" accept="image/*"><div id="imagePreview" class="file-preview"></div></div>
 <div class="form-group"><label>Оценка админа *</label><select id="drinkRating"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select><small>Учитывается в общей средней</small></div>
 <div class="form-group"><label>Вкус *</label><input type="text" id="drinkTaste" required></div>
-<div class="form-group"><label>Кофеин (мг)</label><input type="number" id="drinkCaffeine" step="1"></div>
-<div class="form-group"><label>Таурин (мг)</label><input type="number" id="drinkTaurine" step="1"></div>
+<div class="form-group"><label>Объём банки (мл)</label><input type="number" id="drinkVolume" min="1" step="1" placeholder="Например, 500"></div><div class="form-group"><label>Кофеин (мг на 100 мл)</label><input type="number" id="drinkCaffeine" min="0" step="0.1"><small class="nutrition-hint">Количество в банке рассчитывается автоматически.</small></div>
+<div class="form-group"><label>Таурин (мг на 100 мл)</label><input type="number" id="drinkTaurine" min="0" step="0.1"></div>
 <div class="form-group"><label>Теги</label><div id="tagsCheckboxes" class="tags-checkboxes"></div></div>
 <div class="form-group"><label>Описание</label><textarea id="drinkDescription" rows="3"></textarea></div>
 <button type="submit" class="submit-btn">Добавить</button></form></div></div>
@@ -403,8 +391,8 @@
 <div class="form-group"><label>Фото</label><input type="file" id="editImageFile" accept="image/*"><div id="editImagePreview" class="file-preview"></div></div>
 <div class="form-group"><label>Оценка админа</label><select id="editRating"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
 <div class="form-group"><label>Вкус</label><input type="text" id="editTaste" required></div>
-<div class="form-group"><label>Кофеин (мг)</label><input type="number" id="editCaffeine" step="1"></div>
-<div class="form-group"><label>Таурин (мг)</label><input type="number" id="editTaurine" step="1"></div>
+<div class="form-group"><label>Объём банки (мл)</label><input type="number" id="editVolume" min="1" step="1"></div><div class="form-group"><label>Кофеин (мг на 100 мл)</label><input type="number" id="editCaffeine" min="0" step="0.1"></div>
+<div class="form-group"><label>Таурин (мг на 100 мл)</label><input type="number" id="editTaurine" min="0" step="0.1"></div>
 <div class="form-group"><label>Теги</label><div id="editTagsCheckboxes" class="tags-checkboxes"></div></div>
 <div class="form-group"><label>Описание</label><textarea id="editDescription" rows="3"></textarea></div>
 <button type="submit" class="submit-btn">Сохранить</button></form></div></div>
@@ -423,6 +411,7 @@
     </div>
 </div>
 
+<script src="energy-common.js"></script>
 <script>
     const firebaseConfig = {
         apiKey: "AIzaSyDQGjVUA8w66eGudNSK0s6PMOSjEYQbpWY",
@@ -459,7 +448,7 @@
     function updateUIByRole() {
         const isAdmin = currentUser?.role === 'admin', isUser = currentUser?.role === 'user', isGuest = !currentUser;
         document.getElementById('openAddModalBtn').style.display = isAdmin ? 'flex' : 'none';
-        document.getElementById('suggestBtn').style.display = (isUser || isAdmin) ? 'flex' : 'none';
+        document.getElementById('suggestBtn').style.display = (isUser || isAdmin) ? 'inline-flex' : 'none';
         document.getElementById('loginBtn').style.display = isGuest ? 'flex' : 'none';
         document.getElementById('profileBtn').style.display = (isAdmin || isUser) ? 'flex' : 'none';
         if (favoritesFilterBtn) favoritesFilterBtn.classList.toggle('active', showOnlyFavorites);
@@ -654,7 +643,7 @@
         });
     }
 
-    async function addToFirestore(drink) { try { await db.collection('energydrinks').add({ ...drink, createdAt: firebase.firestore.FieldValue.serverTimestamp() }); return true; } catch (e) { alert(e.message); return false; } }
+    async function addToFirestore(drink) { try { const duplicate = await EnergyCommon.findDuplicate(db, drink.name, drink.brand); if (duplicate) { alert(`Такой энергетик уже есть: ${duplicate.name}${duplicate.brand ? ' (' + duplicate.brand + ')' : ''}.`); return false; } await db.collection('energydrinks').add({ ...drink, createdAt: firebase.firestore.FieldValue.serverTimestamp() }); return true; } catch (e) { alert(e.message); return false; } }
     async function updateInFirestore(id, drink) { try { await db.collection('energydrinks').doc(id).update(drink); return true; } catch (e) { alert(e.message); return false; } }
     async function deleteFromFirestore(id) { try { await db.collection('energydrinks').doc(id).delete(); return true; } catch (e) { alert(e.message); return false; } }
 
@@ -671,12 +660,31 @@
     }
 
     let selectedSuggestionImageBase64 = null;
-    document.getElementById('suggestImageFile').onchange = async (e) => { const file = e.target.files[0]; if (!file) { selectedSuggestionImageBase64 = null; document.getElementById('suggestImagePreview').innerHTML = ''; return; } try { selectedSuggestionImageBase64 = await resizeImageToSquare(file, 500, 0.7); document.getElementById('suggestImagePreview').innerHTML = `<img src="${selectedSuggestionImageBase64}" style="max-width:100px;border-radius:16px;">`; } catch (err) { alert('Ошибка'); selectedSuggestionImageBase64 = null; } };
+    document.getElementById('suggestImageFile').onchange = async (e) => { const file = e.target.files[0]; if (!file) { selectedSuggestionImageBase64 = null; document.getElementById('suggestImagePreview').innerHTML = ''; return; } try { selectedSuggestionImageBase64 = await resizeImageToSquare(file, 360, 0.55); document.getElementById('suggestImagePreview').innerHTML = `<img src="${selectedSuggestionImageBase64}" style="max-width:100px;border-radius:16px;">`; } catch (err) { alert('Ошибка'); selectedSuggestionImageBase64 = null; } };
 
-    async function addSuggestion(name, imageData, shop, price) {
-        if (!name) { alert('Название обязательно'); return false; }
-        await db.collection('suggestions').add({ name, imageData: imageData || null, shop: shop || null, price: price ? Number(price) : null, userName: currentUser.login, userId: currentUser.login, createdAt: firebase.firestore.FieldValue.serverTimestamp(), likes: [] });
-        alert('Предложение отправлено!'); return true;
+    async function addSuggestion(payload) {
+        if (!payload.name) { alert('Название обязательно'); return false; }
+        const nameKey = EnergyCommon.normalize(payload.name), brandKey = EnergyCommon.normalize(payload.brand);
+        const existing = await db.collection('suggestions').get();
+        const duplicatePending = existing.docs.some(d => { const x=d.data(); return EnergyCommon.normalize(x.name)===nameKey && EnergyCommon.normalize(x.brand)===brandKey && (x.status || 'pending')==='pending'; });
+        const duplicateDrink = await EnergyCommon.findDuplicate(db, payload.name, payload.brand);
+        if (duplicatePending || duplicateDrink) { alert('Такой энергетик уже есть в коллекции или среди предложений.'); return false; }
+        await db.collection('suggestions').add({ ...payload, status: 'pending', userName: currentUser.login, userId: currentUser.login, createdAt: firebase.firestore.FieldValue.serverTimestamp(), likes: [] });
+        alert('Предложение отправлено на модерацию!'); return true;
+    }
+
+    async function moderateSuggestion(id, approve) {
+        if (currentUser?.role !== 'admin') return alert('Недостаточно прав');
+        const ref = db.collection('suggestions').doc(id), snap = await ref.get(); if (!snap.exists) return;
+        const suggestion = snap.data();
+        if (!approve) { if (confirm('Отклонить и удалить предложение?')) await ref.delete(); return; }
+        const name = suggestion.name || '', brand = suggestion.brand || '';
+        const duplicate = await EnergyCommon.findDuplicate(db, name, brand);
+        if (duplicate) { alert(`Нельзя опубликовать: уже есть ${duplicate.name}${duplicate.brand ? ' ('+duplicate.brand+')' : ''}. Предложение оставлено в списке.`); return; }
+        const nutrition = EnergyCommon.makeNutritionFields(suggestion.caffeinePer100, suggestion.taurinePer100, suggestion.canVolumeMl);
+        const drink = { name, brand: brand || null, imageData: suggestion.imageData || null, tags: [], adminRating: 3, averageRating: 3, taste: suggestion.taste || 'Не указан', description: 'Добавлено по предложению пользователя', suggestionReview: suggestion.review || '', ...nutrition, createdAt: firebase.firestore.FieldValue.serverTimestamp() };
+        await db.collection('energydrinks').add(drink);
+        await ref.delete(); alert('Энергетик опубликован в коллекции.');
     }
 
     function renderPendingList(suggestions) {
@@ -685,9 +693,12 @@
         const isAdmin = currentUser?.role === 'admin', userId = currentUser?.login;
         container.innerHTML = suggestions.map(sug => {
             const canDelete = isAdmin || (userId && userId === sug.userName), likes = sug.likes || [], liked = userId && likes.includes(userId), likeCount = likes.length, imgSrc = sug.imageData || sug.imageUrl;
-            return `<div class="pending-card" data-id="${sug.id}">${imgSrc ? `<img src="${escapeAttr(imgSrc)}" style="width:80px;height:80px;object-fit:cover;border-radius:12px;" onerror="this.style.display='none'">` : ''}<div style="flex:1"><div><strong>${escapeHtml(sug.name)}</strong></div><div>${sug.shop ? 'Где: ' + escapeHtml(sug.shop) : ''}</div><div>${sug.price ? 'Цена: ' + sug.price + ' руб.' : ''}</div><div><small>Предложил: ${escapeHtml(sug.userName)}</small></div></div><div style="display: flex; gap: 8px; align-items: center;">${userId ? `<button class="like-button" data-id="${sug.id}" style="color: ${liked ? '#e53e3e' : '#6c757d'};">❤️ <span class="likes-count">${likeCount}</span></button>` : `<span style="color: #6c757d;">❤️ ${likeCount}</span>`}${canDelete ? `<button class="delete-suggestion-btn" data-id="${sug.id}">Удалить</button>` : ''}</div></div>`;
+            const status = sug.status || 'pending'; const actions = isAdmin && status === 'pending' ? `<button class="moderate-approve" data-approve="${sug.id}">Опубликовать</button><button class="moderate-reject" data-reject="${sug.id}">Отклонить</button>` : '';
+            const nutrition = EnergyCommon.getNutritionText({canVolumeMl:sug.canVolumeMl,caffeinePer100:sug.caffeinePer100,taurinePer100:sug.taurinePer100});
+            return `<div class="pending-card" data-id="${sug.id}">${imgSrc ? `<img src="${escapeAttr(imgSrc)}" style="width:80px;height:80px;object-fit:cover;border-radius:12px;" onerror="this.style.display='none'">` : ''}<div style="flex:1"><div><strong>${escapeHtml(sug.name)}</strong> ${status==='pending'?'· ожидает проверки':''}</div><div>${escapeHtml(sug.brand||'')}</div><div>${escapeHtml(sug.taste||'')}</div><div>${escapeHtml(nutrition)}</div><div>${escapeHtml(sug.review||'')}</div><div><small>Предложил: ${escapeHtml(sug.userName)}</small></div></div><div class="moderation-actions">${actions}${userId ? `<button class="like-button" data-id="${sug.id}" style="color: ${liked ? '#e53e3e' : '#6c757d'};">❤️ <span class="likes-count">${likeCount}</span></button>` : `<span>❤️ ${likeCount}</span>`}${canDelete ? `<button class="delete-suggestion-btn" data-id="${sug.id}">Удалить</button>` : ''}</div></div>`;
         }).join('');
         document.querySelectorAll('.delete-suggestion-btn').forEach(btn => btn.addEventListener('click', async (e) => { e.stopPropagation(); if (confirm('Удалить?')) await db.collection('suggestions').doc(btn.dataset.id).delete(); }));
+        document.querySelectorAll('[data-approve]').forEach(btn=>btn.addEventListener('click',()=>moderateSuggestion(btn.dataset.approve,true))); document.querySelectorAll('[data-reject]').forEach(btn=>btn.addEventListener('click',()=>moderateSuggestion(btn.dataset.reject,false)));
         document.querySelectorAll('.like-button').forEach(btn => btn.addEventListener('click', async (e) => { e.stopPropagation(); if (!currentUser) return; const liked = btn.style.color === 'rgb(229, 62, 62)'; const countSpan = btn.querySelector('.likes-count'); let count = parseInt(countSpan.innerText); if (liked) { btn.style.color = '#6c757d'; countSpan.innerText = count - 1; } else { btn.style.color = '#e53e3e'; countSpan.innerText = count + 1; } await toggleLike(btn.dataset.id, currentUser.login); }));
     }
 
@@ -743,7 +754,7 @@
         const isAdmin = currentUser?.role === 'admin', showReviewForm = currentUser && (currentUser.role === 'user' || currentUser.role === 'admin');
         let userSum = 0, userCount = 0; reviews.forEach(r => { userSum += r.rating; userCount++; });
         const userAvgRating = userCount ? (userSum / userCount).toFixed(1) : '—', brand = normalizeBrand(drink.brand);
-        document.getElementById('detailContent').innerHTML = `<div class="detail-layout"><div class="detail-img"><img src="${getImageSrc(drink)}" onerror="this.src='${NO_IMAGE_URI}'"></div><div class="detail-info"><h2>${escapeHtml(drink.name)}</h2><div class="detail-meta"><span class="brand-badge">${escapeHtml(brand)}</span><span class="brand-badge">${isFavorite(drink.id) ? '♥ В избранном' : '♡ Не в избранном'}</span></div><div class="detail-tags">${tagSpans}</div><div style="font-size:1.5rem;font-weight:600;">${drink.rating ? drink.rating.toFixed(1) : '?'} / 5</div><div class="taste-block">Оценка админа: ${drink.adminRating} / 5</div><div class="taste-block">Оценка пользователей: ${userAvgRating} / 5</div><div class="taste-block">Вкус: ${escapeHtml(drink.taste)}</div>${drink.caffeine ? `<div class="taste-block">Кофеин: ${drink.caffeine} мг</div>` : ''}${drink.taurine ? `<div class="taste-block">Таурин: ${drink.taurine} мг</div>` : ''}<div class="detail-description">${escapeHtml(drink.description)}</div><div class="detail-actions-row">${isAdmin ? `<button class="edit-button" id="editDrinkBtn">Изменить</button><button class="delete-button" id="deleteDrinkBtn">Удалить</button>` : ''}${showReviewForm ? `<button class="review-button" id="showReviewFormBtn">Оставить отзыв</button>` : ''}<button class="favorite-detail-btn ${isFavorite(drink.id) ? 'active' : ''}" id="favoriteDrinkBtn">${isFavorite(drink.id) ? 'Убрать из избранного' : 'В избранное'}</button></div><div class="reviews-section"><h3>Отзывы</h3><div id="reviewsList"></div></div></div></div>`;
+        document.getElementById('detailContent').innerHTML = `<div class="detail-layout"><div class="detail-img"><img src="${getImageSrc(drink)}" onerror="this.src='${NO_IMAGE_URI}'"></div><div class="detail-info"><h2>${escapeHtml(drink.name)}</h2><div class="detail-meta"><span class="brand-badge">${escapeHtml(brand)}</span><span class="brand-badge">${isFavorite(drink.id) ? '♥ В избранном' : '♡ Не в избранном'}</span></div><div class="detail-tags">${tagSpans}</div><div style="font-size:1.5rem;font-weight:600;">${drink.rating ? drink.rating.toFixed(1) : '?'} / 5</div><div class="taste-block">Оценка админа: ${drink.adminRating} / 5</div><div class="taste-block">Оценка пользователей: ${userAvgRating} / 5</div><div class="taste-block">Вкус: ${escapeHtml(drink.taste)}</div>${EnergyCommon.getNutritionText(drink) ? `<div class="taste-block">${escapeHtml(EnergyCommon.getNutritionText(drink))}</div>` : ''}<div class="detail-description">${escapeHtml(drink.description)}</div>${drink.suggestionReview ? `<div class="detail-description"><strong>Отзыв автора предложения:</strong> ${escapeHtml(drink.suggestionReview)}</div>` : ''}<div class="detail-actions-row">${isAdmin ? `<button class="edit-button" id="editDrinkBtn">Изменить</button><button class="delete-button" id="deleteDrinkBtn">Удалить</button>` : ''}${showReviewForm ? `<button class="review-button" id="showReviewFormBtn">Оставить отзыв</button>` : ''}<button class="favorite-detail-btn ${isFavorite(drink.id) ? 'active' : ''}" id="favoriteDrinkBtn">${isFavorite(drink.id) ? 'Убрать из избранного' : 'В избранное'}</button></div><div class="reviews-section"><h3>Отзывы</h3><div id="reviewsList"></div></div></div></div>`;
         const reviewsDiv = document.getElementById('reviewsList');
         reviewsDiv.innerHTML = reviews.length ? reviews.map(review => {
             const canEditDelete = (currentUser?.role === 'admin') || (currentUser?.login === review.userName);
@@ -771,30 +782,30 @@
     let selectedImageBase64 = null, editSelectedImageBase64 = null;
     const tagsCheckboxesDiv = document.getElementById('tagsCheckboxes'), editTagsCheckboxesDiv = document.getElementById('editTagsCheckboxes'), drinkImageFile = document.getElementById('drinkImageFile'), editImageFile = document.getElementById('editImageFile'), imagePreviewDiv = document.getElementById('imagePreview'), editImagePreviewDiv = document.getElementById('editImagePreview');
 
-    drinkImageFile.onchange = async (e) => { const file = e.target.files[0]; if (!file) return; selectedImageBase64 = await resizeImageToSquare(file, 500, 0.7); imagePreviewDiv.innerHTML = `<img src="${selectedImageBase64}" style="max-width:100px;">`; };
-    editImageFile.onchange = async (e) => { const file = e.target.files[0]; if (!file) return; editSelectedImageBase64 = await resizeImageToSquare(file, 500, 0.7); editImagePreviewDiv.innerHTML = `<img src="${editSelectedImageBase64}" style="max-width:100px;">`; };
+    drinkImageFile.onchange = async (e) => { const file = e.target.files[0]; if (!file) return; selectedImageBase64 = await resizeImageToSquare(file, 360, 0.55); imagePreviewDiv.innerHTML = `<img src="${selectedImageBase64}" style="max-width:100px;">`; };
+    editImageFile.onchange = async (e) => { const file = e.target.files[0]; if (!file) return; editSelectedImageBase64 = await resizeImageToSquare(file, 360, 0.55); editImagePreviewDiv.innerHTML = `<img src="${editSelectedImageBase64}" style="max-width:100px;">`; };
 
     async function addNewDrink(e) {
         e.preventDefault(); if (!checkAuthForAdd()) return;
-        const name = document.getElementById('drinkName').value.trim(), brand = document.getElementById('drinkBrand').value.trim(), adminRating = parseFloat(document.getElementById('drinkRating').value), taste = document.getElementById('drinkTaste').value.trim(), caffeine = document.getElementById('drinkCaffeine').value, taurine = document.getElementById('drinkTaurine').value, description = document.getElementById('drinkDescription').value.trim() || "Нет описания", tags = getSelectedTags(tagsCheckboxesDiv);
+        const name = document.getElementById('drinkName').value.trim(), brand = document.getElementById('drinkBrand').value.trim(), adminRating = parseFloat(document.getElementById('drinkRating').value), taste = document.getElementById('drinkTaste').value.trim(), caffeine = document.getElementById('drinkCaffeine').value, taurine = document.getElementById('drinkTaurine').value, volume = document.getElementById('drinkVolume')?.value || '', description = document.getElementById('drinkDescription').value.trim() || "Нет описания", tags = getSelectedTags(tagsCheckboxesDiv);
         if (!name || !taste || !tags.length) return alert('Заполните все поля');
-        const drink = { name, brand: brand || null, imageData: selectedImageBase64, tags, adminRating, taste, description, caffeine: caffeine ? parseFloat(caffeine) : null, taurine: taurine ? parseFloat(taurine) : null, averageRating: adminRating };
+        const nutrition = EnergyCommon.makeNutritionFields(caffeine, taurine, volume); const drink = { name, brand: brand || null, imageData: selectedImageBase64, tags, adminRating, taste, description, ...nutrition, averageRating: adminRating };
         if (await addToFirestore(drink)) { closeAllModals(); document.getElementById('addDrinkForm').reset(); selectedImageBase64 = null; imagePreviewDiv.innerHTML = ''; renderTagCheckboxes(tagsCheckboxesDiv, []); }
     }
 
     function openEditModal(drink) {
-        document.getElementById('editDrinkId').value = drink.id; document.getElementById('editName').value = drink.name; document.getElementById('editBrand').value = drink.brand || ''; document.getElementById('editRating').value = drink.adminRating || 3; document.getElementById('editTaste').value = drink.taste; document.getElementById('editDescription').value = drink.description; document.getElementById('editCaffeine').value = drink.caffeine ?? ''; document.getElementById('editTaurine').value = drink.taurine ?? '';
+        document.getElementById('editDrinkId').value = drink.id; document.getElementById('editName').value = drink.name; document.getElementById('editBrand').value = drink.brand || ''; document.getElementById('editRating').value = drink.adminRating || 3; document.getElementById('editTaste').value = drink.taste; document.getElementById('editDescription').value = drink.description; document.getElementById('editCaffeine').value = drink.caffeinePer100 ?? ''; document.getElementById('editTaurine').value = drink.taurinePer100 ?? ''; if (document.getElementById('editVolume')) document.getElementById('editVolume').value = drink.canVolumeMl ?? drink.volumeMl ?? '';
         renderTagCheckboxes(editTagsCheckboxesDiv, drink.tags); editImagePreviewDiv.innerHTML = drink.imageData ? `<img src="${drink.imageData}" style="max-width:100px;">` : ''; editSelectedImageBase64 = null; editModal.classList.add('active');
     }
 
     async function saveEdit(e) {
         e.preventDefault(); if (!checkAuthForEditDelete()) return;
-        const id = document.getElementById('editDrinkId').value, name = document.getElementById('editName').value.trim(), brand = document.getElementById('editBrand').value.trim(), adminRating = parseFloat(document.getElementById('editRating').value), taste = document.getElementById('editTaste').value.trim(), description = document.getElementById('editDescription').value.trim(), tags = getSelectedTags(editTagsCheckboxesDiv), caffeine = document.getElementById('editCaffeine').value, taurine = document.getElementById('editTaurine').value;
+        const id = document.getElementById('editDrinkId').value, name = document.getElementById('editName').value.trim(), brand = document.getElementById('editBrand').value.trim(), adminRating = parseFloat(document.getElementById('editRating').value), taste = document.getElementById('editTaste').value.trim(), description = document.getElementById('editDescription').value.trim(), tags = getSelectedTags(editTagsCheckboxesDiv), caffeine = document.getElementById('editCaffeine').value, taurine = document.getElementById('editTaurine').value, volume = document.getElementById('editVolume')?.value || '';
         if (!name || !taste || !tags.length) return alert('Заполните поля');
         let imageData = editSelectedImageBase64; if (!imageData) { const old = energyDrinks.find(d => d.id === id); if (old) imageData = old.imageData; }
         const reviewsSnap = await db.collection('reviews').where('drinkId', '==', id).get(); let userSum = 0, userCount = 0; reviewsSnap.forEach(doc => { userSum += doc.data().rating; userCount++; });
         const newAvg = (adminRating + userSum) / (1 + userCount);
-        await updateInFirestore(id, { name, brand: brand || null, imageData, tags, adminRating, taste, description, caffeine: caffeine ? parseFloat(caffeine) : null, taurine: taurine ? parseFloat(taurine) : null, averageRating: newAvg });
+        const duplicate = await EnergyCommon.findDuplicate(db, name, brand, id); if (duplicate) return alert(`Такой энергетик уже есть: ${duplicate.name}${duplicate.brand ? ' (' + duplicate.brand + ')' : ''}.`); const nutrition = EnergyCommon.makeNutritionFields(caffeine, taurine, volume); const oldDrink=energyDrinks.find(d=>d.id===id); if (!caffeine && oldDrink && oldDrink.caffeinePer100 == null) nutrition.caffeine=oldDrink.caffeine ?? null; if (!taurine && oldDrink && oldDrink.taurinePer100 == null) nutrition.taurine=oldDrink.taurine ?? null; await updateInFirestore(id, { name, brand: brand || null, imageData, tags, adminRating, taste, description, ...nutrition, averageRating: newAvg });
         closeAllModals();
     }
 
@@ -828,8 +839,9 @@
     window.onclick = (e) => { if (e.target.classList.contains('modal-overlay')) closeAllModals(); };
 
     document.getElementById('suggestForm').addEventListener('submit', async (e) => {
-        e.preventDefault(); const name = document.getElementById('suggestName').value.trim(), shop = document.getElementById('suggestShop').value.trim(), price = document.getElementById('suggestPrice').value;
-        if (await addSuggestion(name, selectedSuggestionImageBase64, shop, price)) { closeAllModals(); document.getElementById('suggestForm').reset(); selectedSuggestionImageBase64 = null; document.getElementById('suggestImagePreview').innerHTML = ''; }
+        e.preventDefault();
+        const payload={name:document.getElementById('suggestName').value.trim(),brand:document.getElementById('suggestBrand')?.value.trim()||'',imageData:selectedSuggestionImageBase64||null,canVolumeMl:document.getElementById('suggestVolume')?.value||null,caffeinePer100:document.getElementById('suggestCaffeine')?.value||null,taurinePer100:document.getElementById('suggestTaurine')?.value||null,taste:document.getElementById('suggestTaste')?.value.trim()||'',review:document.getElementById('suggestReview')?.value.trim()||''};
+        if (await addSuggestion(payload)) { closeAllModals(); document.getElementById('suggestForm').reset(); selectedSuggestionImageBase64=null; document.getElementById('suggestImagePreview').innerHTML=''; }
     });
 
     document.getElementById('saveReviewEditBtn').onclick = async () => { const reviewId = document.getElementById('editReviewId').value, drinkId = document.getElementById('editReviewDrinkId').value, newText = document.getElementById('editReviewText').value.trim(), newRating = document.getElementById('editReviewRating').value; if (!newText) return alert('Введите текст'); await updateReview(reviewId, drinkId, newText, newRating); closeAllModals(); };
@@ -934,5 +946,6 @@
         document.getElementById('editDrinkForm').addEventListener('submit', saveEdit);
     });
 </script>
+<nav class="energy-edition-switch" aria-label="Переключение оформления"><button type="button" onclick="location.href='index.html'" aria-current="true">Обычная</button><button type="button" onclick="location.href='indexxp.html'" >🪟 XP</button></nav>
 </body>
 </html>

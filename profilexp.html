@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>Профиль | Windows XP Edition</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="energy-common.css">
+    <link rel="stylesheet" href="stylesxp.css">
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <style>
@@ -179,6 +181,7 @@
 
 <div id="calendarDayModal" class="modal-overlay"><div class="modal-content"><div class="modal-header"><span id="calDayTitle">Дата</span><button class="modal-close" id="closeCalendarDayModal">×</button></div><div class="modal-body"><div id="calDayList" style="max-height: 50vh; overflow-y: auto;"></div></div></div></div>
 
+<script src="energy-common.js"></script>
 <script>
 const firebaseConfig = {
     apiKey: "AIzaSyDQGjVUA8w66eGudNSK0s6PMOSjEYQbpWY",
@@ -194,7 +197,7 @@ db.settings({ experimentalForceLongPolling: true });
 
 const saved = localStorage.getItem('energyUser');
 const currentUser = saved ? JSON.parse(saved) : null;
-if (!currentUser) { window.location.replace('index.html'); }
+if (!currentUser) { window.location.replace('indexxp.html'); }
 
 const urlParams = new URLSearchParams(window.location.search);
 const viewUserLogin = urlParams.get('user');
@@ -220,7 +223,7 @@ if (themeToggle) {
         localStorage.setItem('energyTheme', isDark ? 'dark' : 'light');
     };
 }
-document.getElementById('backBtn').onclick = () => window.location.href = 'index.html';
+document.getElementById('backBtn').onclick = () => window.location.href = 'indexxp.html';
 
 function escapeHtml(str) { return str ? String(str).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]) : ''; }
 function getAvatarUri(name, login) { return `data:image/svg+xml;charset=utf-8,` + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="#8A2BE2"/><text x="100" y="130" font-family="Arial,sans-serif" font-size="90" font-weight="bold" fill="#fff" text-anchor="middle">${(name || login || '?')[0].toUpperCase()}</text></svg>`); }
@@ -411,7 +414,7 @@ async function renderUserCards(logins, type) {
             else if (type === 'sent') buttons = `<button class="btn-remove-friend" onclick="event.stopPropagation(); cancelRequest('${f.login}')">Отменить</button>`;
             else if (type === 'friend') buttons = `<button class="btn-remove-friend" onclick="event.stopPropagation(); removeFriend('${f.login}')">Удалить</button>`;
         }
-        return `<div class="friend-card" onclick="window.location.href='profile.html?user=${f.login}'" style="cursor: pointer;"><img class="friend-avatar" src="${escapeHtml(avatar)}" alt=""><div class="friend-info"><div class="friend-name">${escapeHtml(name)}</div><div class="friend-login">@${escapeHtml(f.login)}</div></div>${buttons}</div>`;
+        return `<div class="friend-card" onclick="window.location.href='profilexp.html?user=${f.login}'" style="cursor: pointer;"><img class="friend-avatar" src="${escapeHtml(avatar)}" alt=""><div class="friend-info"><div class="friend-name">${escapeHtml(name)}</div><div class="friend-login">@${escapeHtml(f.login)}</div></div>${buttons}</div>`;
     }).join('');
 }
 
@@ -526,9 +529,10 @@ document.getElementById('closeMySuggsModal')?.addEventListener('click', () => do
 document.getElementById('closeCalendarDayModal')?.addEventListener('click', () => document.getElementById('calendarDayModal')?.classList.remove('active'));
 window.onclick = (e) => { if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('active'); };
 
-document.getElementById('logoutBtn').onclick = () => { if (confirm('Выйти?')) { localStorage.removeItem('energyUser'); window.location.href = 'index.html'; } };
+document.getElementById('logoutBtn').onclick = () => { if (confirm('Выйти?')) { localStorage.removeItem('energyUser'); window.location.href = 'indexxp.html'; } };
 
 window.addEventListener('DOMContentLoaded', () => { init(); });
 </script>
+<nav class="energy-edition-switch" aria-label="Переключение оформления"><button type="button" onclick="location.href='profile.html'" >Обычная</button><button type="button" onclick="location.href='profilexp.html'" aria-current="true">🪟 XP</button></nav>
 </body>
 </html>

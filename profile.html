@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>Профиль | Энергетический сомелье Ivan</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="energy-common.css">
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <style>
@@ -295,6 +296,7 @@
 <div id="mySuggsModal" class="modal-overlay"><div class="modal-content"><button class="modal-close" id="closeMySuggsModal">&times;</button><h2>Предложенные энергетики</h2><div id="mySuggsList" style="margin-top: 15px; max-height: 60vh; overflow-y: auto;"></div></div></div>
 <div id="calendarDayModal" class="modal-overlay"><div class="modal-content"><button class="modal-close" id="closeCalendarDayModal">&times;</button><h2 id="calDayTitle">Дата</h2><div id="calDayList" style="margin-top: 15px; max-height: 50vh; overflow-y: auto;"></div></div></div>
 
+<script src="energy-common.js"></script>
 <script>
 const firebaseConfig = {
     apiKey: "AIzaSyDQGjVUA8w66eGudNSK0s6PMOSjEYQbpWY",
@@ -662,5 +664,6 @@ document.getElementById('logoutBtn').onclick = () => { if (confirm('Выйти?'
 
 window.addEventListener('DOMContentLoaded', () => { init(); });
 </script>
+<nav class="energy-edition-switch" aria-label="Переключение оформления"><button type="button" onclick="location.href='profile.html'" aria-current="true">Обычная</button><button type="button" onclick="location.href='profilexp.html'" >🪟 XP</button></nav>
 </body>
 </html>
